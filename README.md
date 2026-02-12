@@ -3,7 +3,7 @@
 Tugas Besar - Dasar Algoritma dan Pemrograman
 
 ### Web Sistem Kasir
-https://sayskh.github.io/Kalkulator/](https://syifahayatun.github.io/sistem-kasir/Sistem%20kasir%20koh%20Hao.html
+https://syifahayatun.github.io/sistem-kasir/Sistem%20kasir%20koh%20Hao.html
 
 ## Kelompok
 
