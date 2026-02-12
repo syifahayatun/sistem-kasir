@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Sistem Kasir + Struk</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  padding: 20px;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+button {
+  padding: 6px 12px;
+  cursor: pointer;
+  margin: 3px;
+}
+.total {
+  font-weight: bold;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Sistem Kasir</h2>
+
+<table>
+<tr>
+  <th>Barang</th>
+  <th>Harga</th>
+  <th>Satuan</th>
+  <th>Aksi</th>
+</tr>
+<tr>
+  <td>Indomie</td>
+  <td>Rp 3.500</td>
+  <td>1 bungkus</td>
+  <td><button onclick="tambah('Indomie',3500,'bungkus')">Tambah</button></td>
+</tr>
+<tr>
+  <td>Beras</td>
+  <td>Rp 75.000</td>
+  <td>1 pak (5 kg)</td>
+  <td><button onclick="tambah('Beras',75000,'pak (5 kg)')">Tambah</button></td>
+</tr>
+<tr>
+  <td>Teh Botol</td>
+  <td>Rp 5.000</td>
+  <td>1 botol</td>
+  <td><button onclick="tambah('Teh Botol',5000,'botol')">Tambah</button></td>
+</tr>
+<tr>
+  <td>Gula</td>
+  <td>Rp 20.000</td>
+  <td>1 kg</td>
+  <td><button onclick="tambah('Gula',20000,'kg')">Tambah</button></td>
+</tr>
+<tr>
+  <td>Minyak</td>
+  <td>Rp 30.000</td>
+  <td>1 liter</td>
+  <td><button onclick="tambah('Minyak',30000,'liter')">Tambah</button></td>
+</tr>
+<tr>
+  <td>Telur</td>
+  <td>Rp 32.000</td>
+  <td>1 kg</td>
+  <td><button onclick="tambah('Telur',32000,'kg')">Tambah</button></td>
+</tr>
+<tr>
+  <td>Tepung Terigu</td>
+  <td>Rp 10.000</td>
+  <td>1 kg</td>
+  <td><button onclick="tambah('Tepung Terigu',10000,'kg')">Tambah</button></td>
+</tr>
+<tr>
+  <td>Rokok</td>
+  <td>Rp 35.000</td>
+  <td>1 bungkus</td>
+  <td><button onclick="tambah('Rokok',35000,'bungkus')">Tambah</button></td>
+</tr>
+tr>
+  <td>Garam</td>
+  <td>Rp 3.500</td>
+  <td>1 bungkus</td>
+  <td><button onclick="tambah('Garam',3500,'bungkus')">Tambah</button></td>
+</tr>
+</table>
+
+<h3>Keranjang</h3>
+<table id="keranjang">
+<tr>
+  <th>Barang</th>
+  <th>Qty</th>
+  <th>Satuan</th>
+  <th>Subtotal</th>
+</tr>
+</table>
+
+<div class="total">Total: Rp <span id="total">0</span></div>
+
+<br>
+<label>Uang Bayar:</label>
+<input type="number" id="bayar" value="100000">
+<button onclick="prosesBayar()">Bayar</button>
+<button onclick="cetakStruk()">Cetak Struk</button>
+
+<div class="total">Kembalian: Rp <span id="kembalian">0</span></div>
+</div>
+
+<script>
+let cart = {};
+let total = 0;
+let lastBayar = 0;
+let lastKembalian = 0;
+
+function tambah(nama, harga, satuan) {
+  if (!cart[nama]) {
+    cart[nama] = { harga, satuan, qty: 1 };
+  } else {
+    cart[nama].qty++;
+  }
+  render();
+}
+
+function render() {
+  const table = document.getElementById("keranjang");
+  table.innerHTML = `
+    <tr>
+      <th>Barang</th>
+      <th>Qty</th>
+      <th>Satuan</th>
+      <th>Subtotal</th>
+    </tr>
+  `;
+
+  total = 0;
+
+  for (let item in cart) {
+    const d = cart[item];
+    const subtotal = d.harga * d.qty;
+    total += subtotal;
+
+    table.innerHTML += `
+      <tr>
+        <td>${item}</td>
+        <td>${d.qty}</td>
+        <td>${d.satuan}</td>
+        <td>Rp ${subtotal.toLocaleString()}</td>
+      </tr>
+    `;
+  }
+
+  document.getElementById("total").innerText = total.toLocaleString();
+}
+
+function prosesBayar() {
+  const uang = Number(document.getElementById("bayar").value);
+  if (uang < total) {
+    alert("Uang kurang bree!");
+    return;
+  }
+  lastBayar = uang;
+  lastKembalian = uang - total;
+  document.getElementById("kembalian").innerText = lastKembalian.toLocaleString();
+}
+
+function cetakStruk() {
+  if (total === 0) {
+    alert("Keranjang kosong!");
+    return;
+  }
+
+  let struk = `
+    <h2>TOKO SEMBAKO KOH HAO</h2>
+    Jl. pledis 
+    HYBE Tower
+    <hr>
+  `;
+
+  for (let item in cart) {
+    const d = cart[item];
+    const subtotal = d.harga * d.qty;
+    struk += `
+      ${item} (${d.qty} ${d.satuan})<br>
+      Rp ${subtotal.toLocaleString()}<br><br>
+    `;
+  }
+
+  struk += `
+    <hr>
+    Total: Rp ${total.toLocaleString()}<br>
+    Bayar: Rp ${lastBayar.toLocaleString()}<br>
+    Kembalian: Rp ${lastKembalian.toLocaleString()}<br>
+    <hr>
+    Barang yang sudah dibeli tidak dapat ditukar atau dikembalikan
+    <hr>
+    Terima kasih sudah belanja 🙏
+  `;
+
+  const win = window.open('', '', 'width=300,height=600');
+  win.document.write(struk);
+  win.document.close();
+  win.print();
+}
+</script>
+
+</body>
+</html>
