@@ -1,12 +1,9 @@
-https://syifahayatun.github.io/sistem-kasir/Sistem%20kasir%20koh%20Hao.html
 # Sistem Kasir
 
 Tugas Besar - Dasar Algoritma dan Pemrograman
 
-### Web 
-
-https://sayskh.github.io/Kalkulator/
-Sistem Kasir web pakai HTML
+### Web Sistem Kasir
+https://sayskh.github.io/Kalkulator/](https://syifahayatun.github.io/sistem-kasir/Sistem%20kasir%20koh%20Hao.html
 
 ## Kelompok
 
